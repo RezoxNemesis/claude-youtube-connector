@@ -1,0 +1,22 @@
+{
+ "video_id": "XtOcHkWQmAs",
+ "captions": [
+  {
+   "language": "en",
+   "name": "English",
+   "file": "tasks/homework/shortA/en.srt"
+  },
+  {
+   "language": "hi",
+   "name": "हिन्दी",
+   "file": "tasks/homework/shortA/hi.srt"
+  }
+ ],
+ "default_language": "en",
+ "localizations": {
+  "hi": {
+   "title": "रात 2 बजे मेरी पुरानी कॉपी ने जवाब लिख दिया 😳 #shorts",
+   "description": "एक पुरानी स्कूल की कॉपी अपने आप लिखने लगती है। उस पार: मैं, दस साल का।\n\nपूरी फ़िल्म: https://youtu.be/gBNxIjZVEaU\n\n#shorts #animation"
+  }
+ }
+}
