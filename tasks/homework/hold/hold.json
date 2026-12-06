@@ -2,15 +2,18 @@
  "tasks": [
   {
    "video_id": "gBNxIjZVEaU",
-   "privacy_status": "private"
+   "privacy_status": "private",
+   "unschedule": true
   },
   {
    "video_id": "XtOcHkWQmAs",
-   "privacy_status": "private"
+   "privacy_status": "private",
+   "unschedule": true
   },
   {
    "video_id": "zifLEjxqk0c",
-   "privacy_status": "private"
+   "privacy_status": "private",
+   "unschedule": true
   }
  ]
 }

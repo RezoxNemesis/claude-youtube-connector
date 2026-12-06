@@ -5,6 +5,7 @@ import path from "node:path";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // task: { captions:[{language,name,file}], default_language, localizations, privacy_status,
+//         unschedule (true: clear a scheduled publish time), publish_at (a new one, with privacy_status "private"),
 //         publish_after_processed_seconds, comment }
 export async function runTask(g, id, task, log = console.log) {
   const summary = [];
@@ -48,6 +49,8 @@ export async function runTask(g, id, task, log = console.log) {
         license: v.status.license,
         publicStatsViewable: v.status.publicStatsViewable,
         selfDeclaredMadeForKids: v.status.selfDeclaredMadeForKids ?? v.status.madeForKids ?? false,
+        // a scheduled video keeps its publish time unless it is cleared (unschedule: true) or replaced (publish_at)
+        ...(task.unschedule ? { publishAt: null } : task.publish_at ? { publishAt: task.publish_at } : v.status.publishAt && privacy === "private" ? { publishAt: v.status.publishAt } : {}),
       },
     });
     // YouTube can take a few seconds to show the change.
