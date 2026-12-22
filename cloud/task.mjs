@@ -28,16 +28,12 @@ function credentials() {
   throw new Error("YT_CLOUD_KEY secret is missing or not the cloud key.");
 }
 
+// Read-only check: which channel does the saved sign-in act for? Changes and uploads nothing.
 async function main() {
-  const file = process.env.TASK_FILE;
-  if (!file) throw new Error("TASK_FILE is required.");
-  const task = JSON.parse(fs.readFileSync(file, "utf8"));
-  const id = task.video_id;
   const g = createGoogle(refreshTokenAuth(credentials()), log);
-  const lines = await runTask(g, id, task, log);
-  const caps = await g.listCaptions(id);
-  const summary = [`## YouTube task for https://youtu.be/${id}`, "", ...lines.map((l) => `- ${l}`), "", `Caption tracks: ${caps.map((c) => `${c.language}${c.trackKind === "asr" ? " (auto)" : ""}`).join(", ") || "none"}`];
-  if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join("\n") + "\n");
+  const mine = await g.yt("GET", "channels", { part: "id,snippet", mine: "true", maxResults: 50 });
+  for (const c of mine.items || []) console.log(`CHANNEL ${c.id} ${c.snippet.title} ${c.snippet.customUrl || ""}`);
+  console.log(`COUNT ${(mine.items || []).length}`);
 }
 
 main().catch((e) => {
