@@ -1,0 +1,16 @@
+name: Tracks in the Snow comments
+on:
+  push:
+    branches: [tasks/tracks-comments]
+permissions:
+  contents: read
+jobs:
+  comments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { YT_CLOUD_KEY: "${{ secrets.YT_CLOUD_KEY }}" }
+        run: node tasks/tracks/comments.mjs
